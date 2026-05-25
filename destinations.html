@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destinations — Mercedes Tourism Connect</title>
+<link rel="stylesheet" href="Amir.css">
+</head>
+<body>
+
+<!-- ── HEADER ─────────────────────────────────────────── -->
+<header>
+  <div class="logo">🌊 <span>Tourism</span>&nbsp;Connect</div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <nav>
+    <ul>
+      <li><a href="Amir.html">Home</a></li>
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="accommodations.html">Accommodations</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ── PAGE BANNER ────────────────────────────────────── -->
+<section class="page-banner">
+  <div class="page-banner-bg" style="background-image:url('home.jpg');"></div>
+  <div class="page-banner-overlay"></div>
+  <div class="page-banner-content">
+    <h1>Destinations</h1>
+    <p>Discover the natural wonders of Mercedes, Camarines Norte</p>
+  </div>
+  <div class="breadcrumb">
+    <a href="Amir.html">Home</a> <span>›</span> <span>Destinations</span>
+  </div>
+</section>
+
+<!-- ── DESTINATIONS ────────────────────────────────────── -->
+<section class="section">
+  <div class="section-header">
+    <span class="label">All Destinations</span>
+    <h2>What to Explore</h2>
+    <p>Filter by type to find exactly the kind of adventure you're looking for.</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterDest('all', this)">🗺️ All</button>
+    <button class="filter-btn" onclick="filterDest('island', this)">🏝️ Islands</button>
+    <button class="filter-btn" onclick="filterDest('beach', this)">🏖️ Beaches</button>
+    <button class="filter-btn" onclick="filterDest('waterfall', this)">🌊 Waterfalls</button>
+    <button class="filter-btn" onclick="filterDest('mountain', this)">⛰️ Mountains</button>
+  </div>
+
+  <div id="loadingState" style="text-align:center;padding:60px 20px;color:#888;">
+    <div style="font-size:2rem;margin-bottom:12px;">⏳</div>
+    <p>Loading destinations...</p>
+  </div>
+
+  <div id="errorState" style="display:none;text-align:center;padding:60px 20px;color:#c0392b;">
+    <div style="font-size:2rem;margin-bottom:12px;">😕</div>
+    <p id="errorMsg">Failed to load destinations. Please try again.</p>
+    <button class="btn btn-teal" onclick="loadDestinations()" style="margin-top:12px;">Retry</button>
+  </div>
+
+  <div class="cards" id="destinationsContainer" style="display:none;"></div>
+</section>
+
+<!-- ── TRAVEL TIPS ─────────────────────────────────────── -->
+<section class="section section-alt">
+  <div class="section-header">
+    <span class="label">Before You Go</span>
+    <h2>Travel Tips for Mercedes</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;max-width:1000px;margin:0 auto;">
+    <div style="background:var(--white);border-radius:12px;padding:28px 24px;box-shadow:var(--shadow);">
+      <div style="font-size:2rem;margin-bottom:12px;">🛥️</div>
+      <h4 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:8px;">Getting to the Islands</h4>
+      <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.7;">Boats and bangkas to 7 island of mercedes is depart from the Mercedes port. Book in advance during peak season (March–May).</p>
+    </div>
+    <div style="background:var(--white);border-radius:12px;padding:28px 24px;box-shadow:var(--shadow);">
+      <div style="font-size:2rem;margin-bottom:12px;">☀️</div>
+      <h4 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:8px;">Best Time to Visit</h4>
+      <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.7;">The dry season from November to May is ideal. Expect the most beautiful skies and calmest seas during March and April.</p>
+    </div>
+    <div style="background:var(--white);border-radius:12px;padding:28px 24px;box-shadow:var(--shadow);">
+      <div style="font-size:2rem;margin-bottom:12px;">🌿</div>
+      <h4 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:8px;">Responsible Tourism</h4>
+      <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.7;">Pack out your trash, avoid stepping on coral, and support local businesses. Help keep Mercedes beautiful for future generations.</p>
+    </div>
+    <div style="background:var(--white);border-radius:12px;padding:28px 24px;box-shadow:var(--shadow);">
+      <div style="font-size:2rem;margin-bottom:12px;">💊</div>
+      <h4 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:8px;">Health & Safety</h4>
+      <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.7;">Bring sunscreen, insect repellent, and basic medicine. The nearest hospital is in Daet, Camarines Norte — about 30 minutes away.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── DESTINATION MODAL ───────────────────────────────── -->
+<div class="modal-overlay" id="destModal" onclick="if(event.target===this)closeModal('destModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <img src="" alt="">
+      <button class="modal-close" onclick="closeModal('destModal')">✕</button>
+      <div class="modal-header-info">
+        <h2></h2>
+        <span style="font-size:0.85rem;opacity:0.82;font-weight:600;"></span>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tags"></div>
+      <p class="modal-full-desc"></p>
+      <h4 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:12px;">Activities</h4>
+      <div class="activities-list"></div>
+      <h4 style="font-family:'Playfair Display',serif;color:var(--navy);margin:16px 0 10px;">Location</h4>
+      <div class="modal-map"></div>
+      <div class="inquiry-section">
+        <h4>📩 Send an Inquiry</h4>
+        <form onsubmit="handleModalForm(event)">
+          <input type="hidden" name="destination_id" value="">
+          <div class="form-group">
+            <input type="text" class="modal-inq-subject" name="subject" placeholder="Subject" style="margin-bottom:10px;" readonly>
+          </div>
+          <div class="form-row" style="margin-bottom:10px;">
+            <input type="text"  name="sender_name"  placeholder="Your Name"  required>
+            <input type="email" name="sender_email" placeholder="Your Email" required>
+          </div>
+          <div class="form-group">
+            <textarea name="message" placeholder="Your message or questions..." rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-teal" style="width:100%;">Send Inquiry</button>
+          <div class="success-msg">✅ Inquiry sent! We'll get back to you soon.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ──────────────────────────────────────────── -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="logo">🌊 <span>Tourism</span>&nbsp;Connect</div>
+      <p>Promoting sustainable and responsible tourism in Mercedes, Camarines Norte.</p>
+      <div class="footer-socials">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">📷</a>
+        <a href="#" title="Email">✉</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="destinations.html">All Destinations</a></li>
+        <li><a href="destinations.html">Islands</a></li>
+        <li><a href="destinations.html">Beaches</a></li>
+        <li><a href="destinations.html">Waterfalls</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Stay</h4>
+      <ul>
+        <li><a href="accommodations.html">All Accommodations</a></li>
+        <li><a href="accommodations.html">Resorts</a></li>
+        <li><a href="accommodations.html">Homestays</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Mercedes Tourism Connect — Camarines Norte</span>
+    <span>Built for sustainable local tourism 🌱</span>
+  </div>
+</footer>
+
+<script src="Amir.js"></script>
+<script>
+async function loadDestinations() {
+  const container    = document.getElementById('destinationsContainer');
+  const loadingState = document.getElementById('loadingState');
+  const errorState   = document.getElementById('errorState');
+
+  loadingState.style.display = 'block';
+  errorState.style.display   = 'none';
+  container.style.display    = 'none';
+
+  try {
+    const res  = await fetch('api/destinations.php');
+    const json = await res.json();
+    if (!json.success) throw new Error(json.message || 'API error');
+
+    // Map DB column names → Amir.js field names
+    // DB: description, full_desc  →  JS: desc, full
+    const mapped = json.data.map(d => ({
+      id:         d.id,
+      name:       d.name,
+      type:       d.type,
+      img:        d.img,
+      desc:       d.description,
+      full:       d.full_desc,
+      rating:     d.rating,
+      tags:       d.tags,
+      activities: d.activities,
+      lat:        d.lat,
+      lng:        d.lng
+    }));
+
+    // Replace the global destinations array so openDestModal() still works
+    destinations.length = 0;
+    mapped.forEach(d => destinations.push(d));
+
+    display(mapped, 'destinationsContainer', renderDestinationCard);
+
+    loadingState.style.display = 'none';
+    container.style.display    = '';
+
+  } catch (err) {
+    loadingState.style.display = 'none';
+    errorState.style.display   = 'block';
+    document.getElementById('errorMsg').textContent = 'Failed to load destinations: ' + err.message;
+    console.error(err);
+  }
+}
+
+// Override filterDest to use the live destinations array
+function filterDest(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const filtered = type === 'all'
+    ? destinations
+    : destinations.filter(d => d.type === type);
+  display(filtered, 'destinationsContainer', renderDestinationCard);
+}
+
+loadDestinations();
+</script>
+</body>
+</html>

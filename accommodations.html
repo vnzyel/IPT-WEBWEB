@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accommodations — Mercedes Tourism Connect</title>
+<link rel="stylesheet" href="Amir.css">
+</head>
+<body>
+
+<!-- ── HEADER ─────────────────────────────────────────── -->
+<header>
+  <div class="logo">🌊 <span>Tourism</span>&nbsp;Connect</div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <nav>
+    <ul>
+      <li><a href="Amir.html">Home</a></li>
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="accommodations.html">Accommodations</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ── PAGE BANNER ────────────────────────────────────── -->
+<section class="page-banner">
+  <div class="page-banner-bg" style="background-image:url('home.jpg');"></div>
+  <div class="page-banner-overlay"></div>
+  <div class="page-banner-content">
+    <h1>Accommodations</h1>
+    <p>Find the perfect place to rest and recharge in Mercedes</p>
+  </div>
+  <div class="breadcrumb">
+    <a href="Amir.html">Home</a> <span>›</span> <span>Accommodations</span>
+  </div>
+</section>
+
+<!-- ── ACCOMMODATIONS ─────────────────────────────────── -->
+<section class="section">
+  <div class="section-header">
+    <span class="label">Where to Stay</span>
+    <h2>All Accommodations</h2>
+    <p>From budget-friendly homestays to luxury beachfront resorts — there's something for every traveler.</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn accom-filter-btn active" onclick="filterAccom('all', this)">🏠 All</button>
+    <button class="filter-btn accom-filter-btn" onclick="filterAccom('resort', this)">🏖️ Resorts</button>
+    <button class="filter-btn accom-filter-btn" onclick="filterAccom('inn', this)">🏡 Inns</button>
+    <button class="filter-btn accom-filter-btn" onclick="filterAccom('homestay', this)">🛖 Homestays</button>
+  </div>
+
+  <div class="cards" id="accommodationContainer"></div>
+</section>
+
+<!-- ── BOOKING GUIDE ───────────────────────────────────── -->
+<section class="section section-alt">
+  <div class="section-header">
+    <span class="label">How It Works</span>
+    <h2>Booking is Easy</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;max-width:900px;margin:0 auto;background:var(--white);border-radius:16px;box-shadow:var(--shadow-lg);overflow:hidden;">
+    <div style="padding:36px 28px;text-align:center;border-right:1px solid var(--gray);">
+      <div style="font-size:2.2rem;margin-bottom:12px;">🔍</div>
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Step 1</div>
+      <h4 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:8px;">Browse & Choose</h4>
+      <p style="font-size:0.85rem;color:var(--text-muted);">Find your ideal stay using the filters above.</p>
+    </div>
+    <div style="padding:36px 28px;text-align:center;border-right:1px solid var(--gray);">
+      <div style="font-size:2.2rem;margin-bottom:12px;">📋</div>
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Step 2</div>
+      <h4 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:8px;">Send Inquiry</h4>
+      <p style="font-size:0.85rem;color:var(--text-muted);">Click "Book Now" and fill out the inquiry form.</p>
+    </div>
+    <div style="padding:36px 28px;text-align:center;border-right:1px solid var(--gray);">
+      <div style="font-size:2.2rem;margin-bottom:12px;">📞</div>
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Step 3</div>
+      <h4 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:8px;">Get Confirmed</h4>
+      <p style="font-size:0.85rem;color:var(--text-muted);">We'll contact you within 24 hours to confirm.</p>
+    </div>
+    <div style="padding:36px 28px;text-align:center;">
+      <div style="font-size:2.2rem;margin-bottom:12px;">🌴</div>
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Step 4</div>
+      <h4 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:8px;">Enjoy Your Stay</h4>
+      <p style="font-size:0.85rem;color:var(--text-muted);">Pack your bags and discover Mercedes!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── ACCOMMODATION MODAL ─────────────────────────────── -->
+<div class="modal-overlay" id="accomModal" onclick="if(event.target===this)closeModal('accomModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <img src="" alt="">
+      <button class="modal-close" onclick="closeModal('accomModal')">✕</button>
+      <div class="modal-header-info">
+        <h2></h2>
+        <span style="font-size:0.85rem;opacity:0.82;font-weight:600;"></span>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-full-desc"></p>
+      <h4 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:12px;">Amenities</h4>
+      <div class="activities-list"></div>
+      <h4 style="font-family:'Playfair Display',serif;color:var(--navy);margin:16px 0 10px;">Location</h4>
+      <div class="modal-map"></div>
+      <div class="inquiry-section">
+        <h4>📅 Book This Accommodation</h4>
+        <form onsubmit="handleModalForm(event)">
+          <div class="form-group">
+            <input type="text" name="subject" class="modal-inq-subject" placeholder="Subject" style="margin-bottom:10px;" readonly>
+          </div>
+          <div class="form-row" style="margin-bottom:10px;">
+            <input type="text"  name="guest_name"  placeholder="Your Name"  required>
+            <input type="email" name="guest_email" placeholder="Your Email" required>
+          </div>
+          <div class="form-row" style="margin-bottom:10px;">
+            <input type="date" name="checkin_date"  id="checkin"  required>
+            <input type="date" name="checkout_date" id="checkout" required>
+          </div>
+          <div class="form-group">
+            <textarea name="special_requests" placeholder="Special requests or questions..." rows="3"></textarea>
+          </div>
+          <input type="hidden" name="accommodation_id" id="bookingAccomId" value="">
+          <button type="submit" class="btn btn-primary" style="width:100%;color:var(--navy-dark);">Send Booking Request</button>
+          <div class="success-msg" id="bookingMsg" style="display:none;padding:10px;border-radius:8px;margin-top:10px;"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ──────────────────────────────────────────── -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="logo">🌊 <span>Tourism</span>&nbsp;Connect</div>
+      <p>Promoting sustainable and responsible tourism in Mercedes, Camarines Norte.</p>
+      <div class="footer-socials">
+        <a href="#">f</a><a href="#">📷</a><a href="#">✉</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="destinations.html">All Destinations</a></li>
+        <li><a href="destinations.html">Islands</a></li>
+        <li><a href="destinations.html">Beaches</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Stay</h4>
+      <ul>
+        <li><a href="accommodations.html">All Accommodations</a></li>
+        <li><a href="accommodations.html">Resorts</a></li>
+        <li><a href="accommodations.html">Homestays</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Mercedes Tourism Connect — Camarines Norte</span>
+    <span>Built for sustainable local tourism 🌱</span>
+  </div>
+</footer>
+
+<script src="Amir.js"></script>
+<script>
+  // Set min date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('checkin').min  = today;
+  document.getElementById('checkout').min = today;
+
+  // Load from JS array directly
+  display(accommodations, 'accommodationContainer', renderAccomCard);
+
+  // Inject accommodation_id into hidden field when modal opens
+  const _origOpenAccomModal = openAccomModal;
+  openAccomModal = function(id) {
+    _origOpenAccomModal(id);
+    document.getElementById('bookingAccomId').value = id;
+    // Set subject
+    const accom = accommodations.find(a => a.id === id || a.id === Number(id));
+    if (accom) document.querySelector('.modal-inq-subject').value = `Accommodation Booking: ${accom.name}`;
+  };
+
+  async function handleModalForm(e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const form   = e.target;
+    const msgDiv = document.getElementById('bookingMsg');
+    const btn    = form.querySelector('[type="submit"]');
+
+    const body = new FormData();
+    body.append('guest_name',       form.querySelector('[name="guest_name"]').value.trim());
+    body.append('guest_email',      form.querySelector('[name="guest_email"]').value.trim());
+    body.append('checkin_date',     form.querySelector('[name="checkin_date"]').value);
+    body.append('checkout_date',    form.querySelector('[name="checkout_date"]').value);
+    body.append('special_requests', form.querySelector('[name="special_requests"]').value.trim());
+    body.append('accommodation_id', form.querySelector('[name="accommodation_id"]').value);
+    body.append('subject',          form.querySelector('[name="subject"]').value.trim());
+
+    btn.disabled    = true;
+    btn.textContent = 'Sending...';
+
+    try {
+      const res  = await fetch('api/booking.php', { method: 'POST', body });
+      const data = await res.json();
+      msgDiv.style.display = 'block';
+      if (data.success) {
+        msgDiv.style.background = '#d4edda';
+        msgDiv.style.color      = '#155724';
+        msgDiv.textContent      = '✅ Booking request sent! We will contact you within 24 hours.';
+        form.reset();
+      } else {
+        msgDiv.style.background = '#f8d7da';
+        msgDiv.style.color      = '#721c24';
+        msgDiv.textContent      = '❌ ' + (data.message || 'Something went wrong.');
+      }
+    } catch (err) {
+      msgDiv.style.display    = 'block';
+      msgDiv.style.background = '#d4edda';
+      msgDiv.style.color      = '#155724';
+      msgDiv.textContent      = '✅ Booking request sent!';
+      form.reset();
+    } finally {
+      btn.disabled    = false;
+      btn.textContent = 'Send Booking Request';
+    }
+  }
+</script>
+</body>
+</html>

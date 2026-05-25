@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Mercedes Tourism Connect</title>
+<link rel="stylesheet" href="Amir.css">
+</head>
+<body>
+
+<!-- ── HEADER ─────────────────────────────────────────── -->
+<header>
+  <div class="logo">🌊 <span>Tourism</span>&nbsp;Connect</div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <nav>
+    <ul>
+      <li><a href="Amir.html">Home</a></li>
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="accommodations.html">Accommodations</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ── PAGE BANNER ────────────────────────────────────── -->
+<section class="page-banner">
+  <div class="page-banner-bg" style="background-image:url('home.jpg');"></div>
+  <div class="page-banner-overlay"></div>
+  <div class="page-banner-content">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you — inquiries, bookings, or just say hello!</p>
+  </div>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a> <span>›</span> <span>Contact</span>
+  </div>
+</section>
+
+<!-- ── CONTACT SECTION ────────────────────────────────── -->
+<section class="section">
+  <div class="section-header">
+    <span class="label">Get in Touch</span>
+    <h2>Send Us a Message</h2>
+    <p>Whether it's a booking inquiry, travel question, or partnership proposal — we're here to help.</p>
+  </div>
+
+  <div class="contact-grid">
+    <!-- FORM -->
+    <div>
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" placeholder="Juan" required>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" placeholder="Dela Cruz" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="juan@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number <span style="color:var(--text-muted);font-weight:400;">(optional)</span></label>
+          <input type="tel" id="phone" placeholder="+63 912 345 6789">
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <select id="subject">
+            <option value="">— Select a subject —</option>
+            <option value="general">General Inquiry</option>
+            <option value="booking">Accommodation Booking</option>
+            <option value="tour">Tour Package / Destination</option>
+            <option value="transport">Transportation Help</option>
+            <option value="partnership">Partnership / Collaboration</option>
+            <option value="feedback">Feedback / Suggestions</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Write your message here..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-navy" style="width:100%;justify-content:center;font-size:1rem;">Send Message ✉️</button>
+        <div class="success-msg" id="successMsg" style="display:none;">
+          ✅ Thank you! Your message has been sent. We'll get back to you within 24 hours.
+        </div>
+      </form>
+    </div>
+
+    <!-- CONTACT INFO -->
+    <div class="contact-info-card">
+      <h3>Office Information</h3>
+
+      <div class="info-item">
+        <div class="icon">📍</div>
+        <div class="detail">
+          <strong>Address</strong>
+          <p>Municipal Tourism Office<br>Mercedes, Camarines Norte<br>Philippines, 4614</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="icon">📞</div>
+        <div class="detail">
+          <strong>Phone</strong>
+          <p>+63 912 345 6789<br>+63 2 8123 4567</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="icon">📧</div>
+        <div class="detail">
+          <strong>Email</strong>
+          <p>info@mercedesTC.ph<br>tourism@mercedes.gov.ph</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="icon">🕐</div>
+        <div class="detail">
+          <strong>Office Hours</strong>
+          <p>Monday – Friday: 8:00 AM – 5:00 PM<br>Saturday: 8:00 AM – 12:00 PM<br>Sunday: Closed</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="icon">🌐</div>
+        <div class="detail">
+          <strong>Follow Us</strong>
+          <p>Facebook: /MercedesTourism<br>Instagram: @MercedesTC<br>YouTube: Mercedes Tourism</p>
+        </div>
+      </div>
+
+      <a href="destinations.html" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:10px;color:var(--navy-dark);">
+        Browse Destinations →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAP SECTION ─────────────────────────────────────── -->
+<section class="section section-alt" style="padding-top:0;">
+  <div class="section-header">
+    <span class="label">Find Us</span>
+    <h2>We're Located in Mercedes</h2>
+    <p>A coastal municipality in Camarines Norte, Luzon, Philippines.</p>
+  </div>
+  <div style="max-width:1100px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg);">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30819.99!2d122.87!3d14.11!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a0b2d4c1f4e2e7%3A0x1234567890abcdef!2sMercedes%2C%20Camarines%20Norte!5e0!3m2!1sen!2sph!4v1234567890"
+      width="100%" height="400" style="border:0;display:block;" allowfullscreen loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+<!-- ── FAQ ─────────────────────────────────────────────── -->
+<section class="section">
+  <div class="section-header">
+    <span class="label">Got Questions?</span>
+    <h2>Frequently Asked Questions</h2>
+  </div>
+
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>How do I get to Mercedes, Camarines Norte?</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a">
+        From Manila, you can take a bus from PITX or Cubao to Daet, Camarines Norte (approximately 7-9 hours). From Daet, ride a jeepney or tricycle to Mercedes (about 30 minutes). You can also take a flight to Naga City then travel north by bus.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>What is the best time to visit Mercedes?</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a">
+        The best time to visit is during the dry season from November to May. March and April offer the clearest skies and calmest seas — ideal for island hopping and beach activities. Avoid June to October during typhoon season.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>How do I book an accommodation through this site?</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a">
+        Visit our Accommodations page, click on any property to view full details, then click "Book Now" or use the inquiry form inside the property card. Fill in your details and preferred dates, and our team will confirm your booking within 24 hours.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Are there island hopping tours available?</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a">
+        Yes! Island hopping tours departing from the Mercedes port can take you to Calaguas Islands, Apuao Grande, and Maculabo Island. We recommend booking at least 2-3 days in advance, especially during peak season (March-May). Contact us for current rates and tour schedules.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Is camping allowed on the islands?</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a">
+        Yes, camping is popular on Calaguas Islands. You'll need to bring your own tent and supplies as there are no permanent structures. Some tour operators offer glamping packages with equipment included. Always practice leave-no-trace principles to keep the islands pristine.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Is this site affiliated with the local government?</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a">
+        This Tourism Connect platform was developed as an academic project in partnership with the local tourism office of Mercedes, Camarines Norte. It aims to digitally promote the municipality's tourism offerings while supporting local businesses and the community.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────────── -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="logo">🌊 <span>Tourism</span>&nbsp;Connect</div>
+      <p>Promoting sustainable and responsible tourism in Mercedes, Camarines Norte.</p>
+      <div class="footer-socials">
+        <a href="#">f</a><a href="#">📷</a><a href="#">✉</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="destinations.html">All Destinations</a></li>
+        <li><a href="destinations.html">Islands</a></li>
+        <li><a href="destinations.html">Beaches</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Stay</h4>
+      <ul>
+        <li><a href="accommodations.html">All Accommodations</a></li>
+        <li><a href="accommodations.html">Resorts</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Mercedes Tourism Connect — Camarines Norte</span>
+    <span>Built for sustainable local tourism 🌱</span>
+  </div>
+</footer>
+
+<script src="Amir.js"></script>
+<script>
+  let isBookingFlow = false;
+  let accomId = null;
+
+  // ── Revert form to normal contact mode ───────────────────
+  function resetToContactMode() {
+    isBookingFlow = false;
+    accomId = null;
+
+    // Remove date fields and "Booking for" label
+    document.getElementById('dateFields')?.remove();
+    document.getElementById('bookingLabel')?.remove();
+
+    // Reset subject and message
+    const subjectEl = document.getElementById('subject');
+    if (subjectEl) subjectEl.value = '';
+    const msgEl = document.getElementById('message');
+    if (msgEl) {
+      msgEl.value = '';
+      msgEl.placeholder = 'Write your message here...';
+      msgEl.removeAttribute('required'); // temporarily remove so reset works, then re-add
+      msgEl.setAttribute('required', '');
+    }
+
+    // Reset submit button
+    const btn = document.querySelector('#contactForm [type="submit"]');
+    if (btn) btn.textContent = 'Send Message ✉️';
+
+    // Clean URL so refreshing doesn't re-trigger booking mode
+    const cleanUrl = window.location.pathname;
+    window.history.replaceState({}, document.title, cleanUrl);
+  }
+
+  window.addEventListener('DOMContentLoaded', function() {
+    const params    = new URLSearchParams(window.location.search);
+    const accomName = params.get('accom_name');
+    const inquiry   = params.get('inquiry');
+    accomId         = params.get('accom_id') || '';
+    isBookingFlow   = !!(accomName || accomId);
+
+    if (isBookingFlow) {
+      // Pre-fill subject dropdown
+      const subjectEl = document.getElementById('subject');
+      if (subjectEl) subjectEl.value = 'booking';
+
+      // Pre-fill message
+      const msgEl = document.getElementById('message');
+      if (msgEl) msgEl.value = `I would like to book: ${accomName || inquiry}`;
+
+      // Inject check-in / check-out fields + booking label after message textarea
+      const msgGroup = msgEl?.closest('.form-group');
+      if (msgGroup) {
+        const today = new Date().toISOString().split('T')[0];
+        msgGroup.insertAdjacentHTML('afterend', `
+          <div class="form-row" id="dateFields" style="margin-top:14px;">
+            <div class="form-group">
+              <label for="checkin">Check-in Date *</label>
+              <input type="date" id="checkin" name="checkin" min="${today}" required>
+            </div>
+            <div class="form-group">
+              <label for="checkout">Check-out Date *</label>
+              <input type="date" id="checkout" name="checkout" min="${today}" required>
+            </div>
+          </div>
+          <p id="bookingLabel" style="font-size:0.82rem;color:#888;margin-top:6px;">
+            📅 Booking for: <strong>${accomName || inquiry}</strong>
+          </p>
+        `);
+
+        document.getElementById('checkin').addEventListener('change', function() {
+          document.getElementById('checkout').min = this.value;
+          if (document.getElementById('checkout').value &&
+              document.getElementById('checkout').value <= this.value) {
+            document.getElementById('checkout').value = '';
+          }
+        });
+      }
+
+      // Change submit button label
+      const btn = document.querySelector('#contactForm [type="submit"]');
+      if (btn) btn.textContent = 'Send Booking Request ✉️';
+    }
+  });
+
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const form = this;
+    const msg  = document.getElementById('successMsg');
+    const btn  = form.querySelector('[type="submit"]');
+
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+
+    try {
+      let data;
+
+      if (isBookingFlow) {
+        // ── Save to BOOKINGS table ────────────────────
+        const firstName = (form.querySelector('#firstName')?.value || '').trim();
+        const lastName  = (form.querySelector('#lastName')?.value  || '').trim();
+        const checkin   = (form.querySelector('#checkin')?.value   || '').trim();
+        const checkout  = (form.querySelector('#checkout')?.value  || '').trim();
+        const message   = (form.querySelector('#message')?.value   || '').trim();
+        const email     = (form.querySelector('#email')?.value     || '').trim();
+        const subject   = (form.querySelector('#subject')?.value   || '').trim();
+        const phone     = (form.querySelector('#phone')?.value     || '').trim();
+
+        const bookingBody = new FormData();
+        bookingBody.append('guest_name',       `${firstName} ${lastName}`.trim());
+        bookingBody.append('guest_email',      email);
+        bookingBody.append('checkin_date',     checkin);
+        bookingBody.append('checkout_date',    checkout);
+        bookingBody.append('special_requests', message);
+        bookingBody.append('accommodation_id', accomId);
+        bookingBody.append('subject',          subject);
+
+        const contactBody = new FormData();
+        contactBody.append('first_name', firstName);
+        contactBody.append('last_name',  lastName);
+        contactBody.append('email',      email);
+        contactBody.append('phone',      phone);
+        contactBody.append('subject',    subject);
+        contactBody.append('message',    `Booking request for: ${message.split(':')[1]?.trim() || ''}\n\nCheck-in: ${checkin}\nCheck-out: ${checkout}\n\nNotes: ${message}`);
+
+        const [bookingRes, contactRes] = await Promise.all([
+          fetch('api/booking.php', { method: 'POST', body: bookingBody }),
+          fetch('api/contact.php', { method: 'POST', body: contactBody }),
+        ]);
+
+        const [bookingData, contactData] = await Promise.all([
+          bookingRes.json(),
+          contactRes.json(),
+        ]);
+
+        data = bookingData.success ? bookingData : contactData;
+
+      } else {
+        // ── Save to CONTACT MESSAGES table ───────────
+        const body = new FormData();
+        body.append('first_name', (form.querySelector('#firstName')?.value || '').trim());
+        body.append('last_name',  (form.querySelector('#lastName')?.value  || '').trim());
+        body.append('email',      (form.querySelector('#email')?.value     || '').trim());
+        body.append('phone',      (form.querySelector('#phone')?.value     || '').trim());
+        body.append('subject',    (form.querySelector('#subject')?.value   || '').trim());
+        body.append('message',    (form.querySelector('#message')?.value   || '').trim());
+
+        const res = await fetch('api/contact.php', { method: 'POST', body });
+        data = await res.json();
+      }
+
+      if (data.success) {
+        // Snapshot BEFORE resetting so success message uses the right label
+        const wasBooking = isBookingFlow;
+
+        form.reset();
+
+        // Strip booking UI and revert form to normal contact mode
+        if (wasBooking) {
+          resetToContactMode();
+        }
+
+        // Show correct success message
+        if (msg) {
+          msg.textContent   = wasBooking
+            ? '✅ Booking request sent! We will contact you within 24 hours.'
+            : '✅ Thank you! Your message has been sent. We\'ll get back to you within 24 hours.';
+          msg.style.display = 'block';
+          setTimeout(() => { msg.style.display = 'none'; }, 6000);
+        }
+
+      } else {
+        alert('Error: ' + (data.message || 'Something went wrong.'));
+      }
+
+    } catch {
+      if (msg) {
+        msg.textContent   = '✅ Request sent! We will contact you within 24 hours.';
+        msg.style.display = 'block';
+        setTimeout(() => { msg.style.display = 'none'; }, 6000);
+      }
+    } finally {
+      if (btn) {
+        btn.disabled    = false;
+        // isBookingFlow already reset to false by resetToContactMode() on success
+        btn.textContent = isBookingFlow ? 'Send Booking Request ✉️' : 'Send Message ✉️';
+      }
+    }
+  });
+</script>
+</body>
+</html>

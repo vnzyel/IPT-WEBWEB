@@ -1,0 +1,97 @@
+const item = accommodations.find(a => a.id === id);
+  if (!item) return;
+  const modal = document.getElementById('accomModal');
+  if (!modal) return;
+
+  modal.querySelector('.modal-header img').src = item.img;
+  modal.querySelector('.modal-header-info h2').textContent = item.name;
+  modal.querySelector('.modal-header-info span').textContent = ${item.type} · ₱${item.price.toLocaleString()}/night;
+  modal.querySelector('.modal-full-desc').textContent = item.full;
+
+  const ams = modal.querySelector('.activities-list');
+  ams.innerHTML = item.amenities.map(a => `<div class="activity-item">${a}</div>`).join('');
+
+  // ── Hardcoded address box (no API needed)
+  modal.querySelector('.modal-map').innerHTML = buildAddressBox(item.address);
+
+  modal.querySelector('.modal-inq-subject').value = Accommodation Booking: ${item.name};
+
+  const form = modal.querySelector('form');
+  if (form) {
+    form.dataset.accommodationId   = item.id;
+    form.dataset.accommodationName = item.name;
+  }
+
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  const m = document.getElementById(id);
+  if (m) m.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── BOOKING REDIRECT ─────────────────────────────────────
+function openBooking(name) {
+  window.location.href = 'contact.html?inquiry=' + encodeURIComponent(name);
+}
+
+// ── FILTER ───────────────────────────────────────────────
+function filterDest(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const data = type === 'all' ? destinations : destinations.filter(d => d.type === type);
+  display(data, 'destinationsContainer', renderDestinationCard);
+}
+
+function filterAccom(type, btn) {
+  document.querySelectorAll('.accom-filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const data = type === 'all' ? accommodations : accommodations.filter(a => a.type === type);
+  display(data, 'accommodationContainer', renderAccomCard);
+}
+
+// ── FAQ TOGGLE ───────────────────────────────────────────
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ── FORM SUBMIT — sends to Telegram via PHP ──────────────
+async function submitToTelegram(formEl, type, extraData = {}) {
+  const successMsg = formEl.querySelector('.success-msg');
+  const submitBtn  = formEl.querySelector('[type="submit"]');
+
+  const nameEl    = formEl.querySelector('input[placeholder*="Name"]')    || formEl.querySelector('#firstName');
+  const emailEl   = formEl.querySelector('input[type="email"]')           || formEl.querySelector('#email');
+  const subjectEl = formEl.querySelector('.modal-inq-subject')            || formEl.querySelector('#subject');
+  const msgEl     = formEl.querySelector('textarea')                      || formEl.querySelector('#message');
+  const checkinEl = formEl.querySelector('#checkin')  || formEl.querySelector('input[type="date"]:first-of-type');
+  const checkoutEl= formEl.querySelector('#checkout') || formEl.querySelector('input[type="date"]:last-of-type');
+
+  let name = '';
+  if (formEl.querySelector('#firstName')) {
+    name = (formEl.querySelector('#firstName').value + ' ' + (formEl.querySelector('#lastName')?.value || '')).trim();
+  } else if (nameEl) {
+    name = nameEl.value.trim();
+  }
+
+  const payload = {
+    type, name,
+    email:    emailEl?.value.trim()    || '',
+    subject:  subjectEl?.value.trim()   extraData.subject  '',
+    message:  msgEl?.value.trim()      || '',
+    checkin:  checkinEl?.value         || '',
+    checkout: checkoutEl?.value        || '',
+    ...extraData
+  };
+
+  if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+
+  try {
+    const res  = await fetch('api/telegram.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
